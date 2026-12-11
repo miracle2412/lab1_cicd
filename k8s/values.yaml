@@ -1,17 +1,17 @@
 ﻿backend:
-  image: lab1-backend
+  image: lab1_cicd-backend
   tag: latest
   replicas: 1
   port: 8000
 
 frontend:
-  image: lab1-frontend
+  image: lab1_cicd-frontend
   tag: latest
   replicas: 1
   port: 80
 
 migration:
-  image: lab1-migration
+  image: lab1_cicd-migration
   tag: latest
 
 postgres:

@@ -1,3 +1,4 @@
+
 name: CI
 
 on:
@@ -54,12 +55,38 @@ jobs:
           PYTHONPATH: ${{ github.workspace }}
         run: python -m pytest -v
 
-  docker-pack-n-push:
+  docker-backend:
     needs: build-n-test
     uses: ./.github/workflows/docker-pack-n-push.yml
     with:
       image_name: lab1-cicd
       image_tag: latest
+      context: .
+      dockerfile: ./Dockerfile
+    secrets:
+      DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+      DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+
+  docker-frontend:
+    needs: build-n-test
+    uses: ./.github/workflows/docker-pack-n-push.yml
+    with:
+      image_name: lab1-frontend
+      image_tag: latest
+      context: ./frontend
+      dockerfile: ./frontend/Dockerfile
+    secrets:
+      DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+      DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+
+  docker-migration:
+    needs: build-n-test
+    uses: ./.github/workflows/docker-pack-n-push.yml
+    with:
+      image_name: lab1-migration
+      image_tag: latest
+      context: .
+      dockerfile: ./Dockerfile.migration
     secrets:
       DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
       DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
@@ -88,3 +115,4 @@ jobs:
         with:
           name: task-manager-helm-chart
           path: ./helm-package/*.tgz
+          if-no-files-found: error
